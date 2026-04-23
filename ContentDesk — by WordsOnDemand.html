@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/MATTHEW%20XANDER/Downloads/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContentDesk — by WordsOnDemand</title>
+<style>
+  :root {
+    --navy: #0a1f44;
+    --navy-light: #132a5e;
+    --blue: #4a9eff;
+    --blue-light: #e6f1fb;
+    --blue-dark: #0c447c;
+    --white: #ffffff;
+    --gray-50: #f8f9fa;
+    --gray-100: #f1f3f5;
+    --gray-200: #e9ecef;
+    --gray-400: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-800: #343a40;
+    --green: #2d9e75;
+    --green-light: #e1f5ee;
+    --green-dark: #085041;
+    --amber: #ba7517;
+    --amber-light: #faeeda;
+    --red: #e24b4a;
+    --red-light: #fcebeb;
+    --red-dark: #791f1f;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-800);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  .topbar {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .topbar-logo {
+    width: 32px;
+    height: 32px;
+    background: var(--blue);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+  }
+
+  .topbar-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .topbar-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .topbar-badge {
+    background: var(--navy-light);
+    color: var(--blue);
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    border: 1px solid rgba(74,158,255,0.3);
+  }
+
+  .layout {
+    display: flex;
+    min-height: calc(100vh - 56px);
+  }
+
+  .sidebar {
+    width: 220px;
+    background: var(--white);
+    border-right: 1px solid var(--gray-200);
+    padding: 1.5rem 0;
+    flex-shrink: 0;
+  }
+
+  .sidebar-section {
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-400);
+    padding: 0 0.5rem;
+    margin-bottom: 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--gray-600);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: all 0.15s;
+  }
+
+  .nav-item:hover { background: var(--gray-100); color: var(--gray-800); }
+
+  .nav-item.active {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    font-weight: 500;
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .main {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .page-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .page-sub {
+    font-size: 13px;
+    color: var(--gray-600);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .metric-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--gray-600);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .metric-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .metric-delta {
+    font-size: 11px;
+    color: var(--green);
+    margin-top: 4px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .badge-pending { background: var(--amber-light); color: var(--amber); }
+  .badge-progress { background: var(--blue-light); color: var(--blue-dark); }
+  .badge-delivered { background: var(--green-light); color: var(--green-dark); }
+  .badge-review { background: var(--red-light); color: var(--red-dark); }
+
+  .activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13px;
+  }
+
+  .activity-item:last-child { border-bottom: none; }
+
+  .progress-wrap { margin-top: 8px; }
+  .progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 4px; transition: width 0.4s; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray-600); margin-top: 6px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-600);
+    margin-bottom: 4px;
+    margin-top: 14px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    color: var(--gray-800);
+    background: var(--white);
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(74,158,255,0.15);
+  }
+
+  textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    margin-top: 1rem;
+  }
+
+  .btn-primary:hover { background: var(--navy-light); }
+
+  .btn-secondary {
+    background: var(--white);
+    color: var(--gray-800);
+    border: 1px solid var(--gray-200);
+  }
+
+  .btn-secondary:hover { background: var(--gray-100); }
+
+  .btn-blue {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .btn-sm {
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--gray-800);
+  }
+
+  .btn-sm:hover { background: var(--gray-100); }
+
+  .orders-table { width: 100%; border-collapse: collapse; }
+  .orders-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray-400);
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .orders-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13px;
+    vertical-align: middle;
+  }
+
+  .orders-table tr:last-child td { border-bottom: none; }
+  .orders-table tr:hover td { background: var(--gray-50); }
+
+  .prompt-box {
+    background: var(--blue-light);
+    border: 1px solid rgba(74,158,255,0.3);
+    border-left: 3px solid var(--blue);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--navy);
+    margin-top: 1rem;
+    white-space: pre-wrap;
+  }
+
+  .star { font-size: 22px; cursor: pointer; color: var(--gray-200); transition: color 0.1s; }
+  .star.active { color: var(--amber); }
+
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+
+  .review-name { font-weight: 600; font-size: 14px; color: var(--navy); }
+
+  .review-text {
+    font-size: 13px;
+    color: var(--gray-600);
+    font-style: italic;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .alert-success {
+    background: var(--green-light);
+    color: var(--green-dark);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .alert-success.show { display: block; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .two-col { grid-template-columns: 1fr; }
+    .main { padding: 1rem; }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--gray-400);
+    font-size: 13px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--gray-200);
+    margin: 1.25rem 0;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: inherit;
+  }
+
+  .copy-btn:hover { background: var(--navy-light); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">CD</div>
+    <div>
+      <div class="topbar-name">ContentDesk</div>
+      <div class="topbar-sub">Order management for content sellers</div>
+    </div>
+  </div>
+  <div class="topbar-badge" id="biz-badge">WordsOnDemand</div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <button class="nav-item active" onclick="showPage(&#39;dashboard&#39;)">
+        <span class="nav-icon">■</span> Dashboard
+      </button>
+      <button class="nav-item" onclick="showPage(&#39;new-order&#39;)">
+        <span class="nav-icon">+</span> New order
+      </button>
+      <button class="nav-item" onclick="showPage(&#39;orders&#39;)">
+        <span class="nav-icon">☰</span> Orders
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tools</div>
+      <button class="nav-item" onclick="showPage(&#39;brief&#39;)">
+        <span class="nav-icon">✎</span> Brief generator
+      </button>
+      <button class="nav-item" onclick="showPage(&#39;deliver&#39;)">
+        <span class="nav-icon">✓</span> Deliver content
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Growth</div>
+      <button class="nav-item" onclick="showPage(&#39;reviews&#39;)">
+        <span class="nav-icon">★</span> Reviews
+      </button>
+      <button class="nav-item" onclick="showPage(&#39;affiliate&#39;)">
+        <span class="nav-icon">→</span> Affiliates
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <button class="nav-item" onclick="showPage(&#39;settings&#39;)">
+        <span class="nav-icon">⚙</span> Settings
+      </button>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-header">
+        <div class="page-title">Dashboard</div>
+        <div class="page-sub">Welcome back. Here's what's happening today.</div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">Total orders</div>
+          <div class="metric-value" id="m-total">4</div>
+          <div class="metric-delta">↑ All time</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">In progress</div>
+          <div class="metric-value" id="m-progress">2</div>
+          <div class="metric-delta">Active now</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Delivered</div>
+          <div class="metric-value" id="m-delivered">1</div>
+          <div class="metric-delta">This month</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Revenue</div>
+          <div class="metric-value" id="m-revenue">$232</div>
+          <div class="metric-delta">This month</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Recent activity</div>
+          <div id="activity-list">
+            <div class="activity-item"><span>Maria's Gym joined — Growth Plan</span><span class="badge badge-progress">In progress</span></div>
+            <div class="activity-item"><span>John's Bakery — content delivered</span><span class="badge badge-delivered">Delivered</span></div>
+            <div class="activity-item"><span>Kevin's Store — waiting on form</span><span class="badge badge-pending">Pending</span></div>
+            <div class="activity-item"><span>Ana's Salon — awaiting review</span><span class="badge badge-review">Review</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Monthly goal</div>
+          <div style="font-size:13px;color:var(--gray-600);margin-bottom:6px">Target: <strong id="goal-label">$300</strong> / month</div>
+          <div style="font-size:28px;font-weight:700;color:var(--navy)">$<span id="earned-label">232</span></div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="goal-fill" style="width:77%"></div></div>
+            <div class="progress-label"><span id="pct-label">77% to goal</span><span id="remaining-label">$68 left</span></div>
+          </div>
+          <hr class="divider">
+          <div style="font-size:12px;color:var(--gray-600)">Keep it up — just <strong id="orders-needed">2 more orders</strong> to hit your goal this month.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW ORDER -->
+    <div id="page-new-order" class="page">
+      <div class="page-header">
+        <div class="page-title">New customer intake</div>
+        <div class="page-sub">Fill this in when a customer joins. Their brief will be auto-generated.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Customer details</div>
+        <label>Customer / business name</label>
+        <input type="text" id="f-name" placeholder="e.g. Maria&#39;s Gym">
+        <label>Package purchased</label>
+        <select id="f-package">
+          <option>One-Time Pack ($45)</option>
+          <option>Starter Plan ($29/mo)</option>
+          <option>Growth Plan ($79/mo)</option>
+          <option>Pro Plan ($149/mo)</option>
+        </select>
+        <hr class="divider">
+        <div class="card-title" style="border:none;padding:0;margin-bottom:0.5rem">Intake questions</div>
+        <label>1. What does your business sell?</label>
+        <textarea id="f-sells" placeholder="e.g. Online fitness coaching for women who want to lose weight and feel confident"></textarea>
+        <label>2. Who is your target customer? (age, gender, lifestyle)</label>
+        <input type="text" id="f-target" placeholder="e.g. Women aged 25-40, busy moms, health-conscious">
+        <label>3. What tone or vibe do you want?</label>
+        <select id="f-tone">
+          <option>Warm and friendly</option>
+          <option>Bold and confident</option>
+          <option>Luxury and premium</option>
+          <option>Fun and playful</option>
+          <option>Professional and trustworthy</option>
+          <option>Emotional and inspiring</option>
+          <option>Exclusive and mysterious</option>
+        </select>
+        <label>4. What should people do after reading? (your CTA)</label>
+        <input type="text" id="f-cta" placeholder="e.g. DM us to book a free consultation">
+        <label>5. Anything to avoid?</label>
+        <input type="text" id="f-avoid" placeholder="e.g. No medical claims, avoid salesy language, no all-caps">
+        <button class="btn btn-primary" onclick="submitOrder()">Submit and generate brief →</button>
+        <div class="alert-success" id="order-confirm">Order added! Brief generated. Go to Brief Generator to copy your Claude prompt.</div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="page-orders" class="page">
+      <div class="page-header">
+        <div class="page-title">All orders</div>
+        <div class="page-sub">Track every customer order in one place.</div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Package</th>
+              <th>Status</th>
+              <th>Deadline</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <tr>
+              <td><strong>Maria's Gym</strong><br><span style="font-size:11px;color:var(--gray-600)">Growth Plan</span></td>
+              <td><span class="tag">Growth</span></td>
+              <td><span class="badge badge-progress">In progress</span></td>
+              <td style="color:var(--amber);font-weight:500">18 hrs</td>
+              <td><button class="btn-sm" onclick="showPage(&#39;deliver&#39;)">Deliver</button></td>
+            </tr>
+            <tr>
+              <td><strong>John's Bakery</strong><br><span style="font-size:11px;color:var(--gray-600)">One-Time Pack</span></td>
+              <td><span class="tag">One-time</span></td>
+              <td><span class="badge badge-delivered">Delivered</span></td>
+              <td style="color:var(--gray-400)">Done</td>
+              <td><button class="btn-sm">View</button></td>
+            </tr>
+            <tr>
+              <td><strong>Kevin's Store</strong><br><span style="font-size:11px;color:var(--gray-600)">Starter Plan</span></td>
+              <td><span class="tag">Starter</span></td>
+              <td><span class="badge badge-pending">Pending form</span></td>
+              <td style="color:var(--red);font-weight:500">Waiting</td>
+              <td><button class="btn-sm">Nudge</button></td>
+            </tr>
+            <tr>
+              <td><strong>Ana's Salon</strong><br><span style="font-size:11px;color:var(--gray-600)">Pro Plan</span></td>
+              <td><span class="tag">Pro</span></td>
+              <td><span class="badge badge-review">Awaiting review</span></td>
+              <td style="color:var(--gray-400)">48 hrs</td>
+              <td><button class="btn-sm">Follow up</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BRIEF GENERATOR -->
+    <div id="page-brief" class="page">
+      <div class="page-header">
+        <div class="page-title">Brief generator</div>
+        <div class="page-sub">Select a customer to auto-generate their Claude prompt — ready to copy and use.</div>
+      </div>
+      <div class="card">
+        <label>Select customer</label>
+        <select id="b-customer" onchange="generateBrief()">
+          <option value="">-- Choose a customer --</option>
+          <option value="gym">Maria's Gym</option>
+          <option value="bakery">John's Bakery</option>
+          <option value="salon">Ana's Salon</option>
+        </select>
+        <div id="brief-section" style="display:none">
+          <div style="font-size:12px;color:var(--gray-600);margin-top:1.25rem;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Your Claude prompt</div>
+          <div class="prompt-box" id="brief-text"></div>
+          <button class="copy-btn" onclick="copyBrief()">✓ Copy prompt</button>
+          <div class="alert-success" id="copy-confirm" style="margin-top:8px">Copied to clipboard! Now paste this into Claude.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELIVER -->
+    <div id="page-deliver" class="page">
+      <div class="page-header">
+        <div class="page-title">Deliver content</div>
+        <div class="page-sub">Paste the final content and mark the order as delivered. A review request will be sent automatically.</div>
+      </div>
+      <div class="card">
+        <label>Select order</label>
+        <select id="d-order">
+          <option>Maria's Gym — Growth Plan</option>
+          <option>Kevin's Store — Starter Plan</option>
+        </select>
+        <label>Paste completed content</label>
+        <textarea id="d-content" style="min-height:160px" placeholder="Paste the content you generated from Claude here. Review it quickly before sending — make sure it fits the customer&#39;s brand and tone."></textarea>
+        <label>Revision notes (optional)</label>
+        <input type="text" id="d-notes" placeholder="e.g. Adjusted tone to be warmer per customer feedback">
+        <button class="btn btn-primary" onclick="markDelivered()">Mark as delivered and trigger review request →</button>
+        <div class="alert-success" id="deliver-confirm">
+          <strong>Content delivered!</strong><br>
+          The customer will receive a review request automatically in 48 hours. Order status updated to Delivered.
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div id="page-reviews" class="page">
+      <div class="page-header">
+        <div class="page-title">Reviews</div>
+        <div class="page-sub">Customer reviews build trust and help you get discovered on Whop.</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div>
+            <div class="review-name">John's Bakery</div>
+            <div id="stars-display-1" style="margin:4px 0">
+              <span style="color:var(--amber);font-size:16px">★★★★★</span>
+            </div>
+          </div>
+          <span class="badge badge-delivered">5 stars</span>
+        </div>
+        <div class="review-text">"Incredible captions — we got 3 new orders from Instagram the same week. Will be back every single month."</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Add a review</div>
+        <label>Customer name</label>
+        <input type="text" id="r-name" placeholder="e.g. Maria&#39;s Gym">
+        <label>Star rating</label>
+        <div style="display:flex;gap:4px;margin-top:6px" id="star-input">
+          <span class="star" onclick="setStars(1)">★</span>
+          <span class="star" onclick="setStars(2)">★</span>
+          <span class="star" onclick="setStars(3)">★</span>
+          <span class="star" onclick="setStars(4)">★</span>
+          <span class="star" onclick="setStars(5)">★</span>
+        </div>
+        <label>Review message</label>
+        <textarea id="r-text" placeholder="What did the customer say about your service?"></textarea>
+        <button class="btn btn-primary" onclick="submitReview()">Add review</button>
+        <div class="alert-success" id="review-confirm">Review added!</div>
+      </div>
+
+      <div id="reviews-list"></div>
+    </div>
+
+    <!-- AFFILIATES -->
+    <div id="page-affiliate" class="page">
+      <div class="page-header">
+        <div class="page-title">Affiliate program</div>
+        <div class="page-sub">Let others promote WordsOnDemand and earn a commission on every sale they refer.</div>
+      </div>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">Active affiliates</div>
+          <div class="metric-value">3</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Referred sales</div>
+          <div class="metric-value">5</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Commission paid</div>
+          <div class="metric-value">$47</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Your affiliate link</div>
+        <div style="font-size:13px;color:var(--gray-600);margin-bottom:10px">Share this link everywhere. Anyone who clicks it and buys earns you zero extra cost — they earn the commission, you get the customer.</div>
+        <input type="text" id="aff-link" value="https://whop.com/wordsondemand?ref=YOUR_ID" readonly="">
+        <button class="copy-btn" onclick="copyAff()" style="margin-top:8px">Copy affiliate link</button>
+        <div class="alert-success" id="aff-confirm">Link copied!</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Commission settings</div>
+        <label>Commission rate (%)</label>
+        <input type="number" id="a-rate" value="20" min="5" max="50">
+        <div style="font-size:12px;color:var(--gray-600);margin-top:8px">At 20% — for every $79 Growth Plan sale an affiliate brings you, they earn $15.80. You keep $63.20.</div>
+        <label>Cookie duration (days)</label>
+        <select id="a-cookie">
+          <option>7 days</option>
+          <option selected="">30 days</option>
+          <option>60 days</option>
+          <option>90 days</option>
+        </select>
+        <button class="btn btn-primary" onclick="saveAff()">Save affiliate settings</button>
+        <div class="alert-success" id="aff-save-confirm">Settings saved!</div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="page-settings" class="page">
+      <div class="page-header">
+        <div class="page-title">Settings</div>
+        <div class="page-sub">Manage your ContentDesk preferences.</div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Business profile</div>
+          <label>Business name</label>
+          <input type="text" id="s-name" value="WordsOnDemand">
+          <label>Your Whop URL</label>
+          <input type="text" id="s-url" value="whop.com/wordsondemand">
+          <label>Monthly revenue goal ($)</label>
+          <input type="number" id="s-goal" value="300" step="50" oninput="updateGoalLive()">
+          <button class="btn btn-primary" onclick="saveSettings()">Save profile</button>
+          <div class="alert-success" id="settings-confirm">Profile saved!</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Delivery settings</div>
+          <label>Default delivery time</label>
+          <select id="s-delivery">
+            <option>12 hours (Pro Plan)</option>
+            <option selected="">24 hours (standard)</option>
+            <option>48 hours (Starter)</option>
+          </select>
+          <label>Auto review request delay</label>
+          <select id="s-review-delay">
+            <option>24 hours after delivery</option>
+            <option selected="">48 hours after delivery</option>
+            <option>72 hours after delivery</option>
+          </select>
+          <label>Welcome message to new customers</label>
+          <textarea id="s-welcome">Hey! Welcome to WordsOnDemand — really glad to have you here. To get started on your content, please fill out the intake form so I can write content perfectly tailored to your brand. Delivery within 24 hours!</textarea>
+          <button class="btn btn-primary" onclick="saveDelivery()">Save delivery settings</button>
+          <div class="alert-success" id="delivery-confirm">Delivery settings saved!</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+var orders = [];
+var starRating = 0;
+var currentRevenue = 232;
+
+var briefPrompts = {
+  gym: "You are an expert social media copywriter and fitness brand specialist.\n\nWrite the following for an online fitness coaching business:\n- 30 Instagram captions\n- 3 CTAs\n- 5 email newsletters\n\nBusiness: Online fitness coaching\nTarget customer: Women aged 25-40 who want to lose weight and feel confident\nTone: Warm, empowering, and inspiring\nGoal: Get people to DM and book a free consultation\nAvoid: Medical claims, anything that sounds like a quick fix or scam",
+
+  bakery: "You are a professional copywriter and sales expert specializing in food and lifestyle brands.\n\nWrite the following for a handmade custom cake and cookie business:\n- 10 Instagram captions\n- 1 CTA\n\nBusiness: Handmade custom cakes and cookies for birthdays and special events\nTarget customer: Moms aged 25-45 who want something special for their kids\nTone: Warm, fun, and sweet — like a best friend who bakes\nGoal: Get people to DM and place an order\nAvoid: Anything corporate, stiff, or overly salesy",
+
+  salon: "You are a professional luxury brand copywriter specializing in beauty and lifestyle.\n\nWrite the following for a hair salon:\n- 60 Instagram captions\n- 5 CTAs\n- 10 emails\n- 5 long-form posts\n\nBusiness: Hair salon offering cuts, color, and styling\nTarget customer: Women aged 20-45 who want to look and feel their best\nTone: Glamorous, confident, and approachable\nGoal: Get people to book an appointment directly\nAvoid: Outdated beauty language, anything generic or template-sounding"
+};
+
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(function(el) { el.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(el) { el.classList.remove('active'); });
+  document.getElementById('page-' + p).classList.add('active');
+  var pages = ['dashboard','new-order','orders','brief','deliver','reviews','affiliate','settings'];
+  var idx = pages.indexOf(p);
+  if (idx >= 0) document.querySelectorAll('.nav-item')[idx].classList.add('active');
+}
+
+function submitOrder() {
+  var name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('Please enter a customer name'); return; }
+  var pkg = document.getElementById('f-package').value;
+  var sells = document.getElementById('f-sells').value;
+  var target = document.getElementById('f-target').value;
+  var tone = document.getElementById('f-tone').value;
+  var cta = document.getElementById('f-cta').value;
+  var avoid = document.getElementById('f-avoid').value;
+
+  var order = { name: name, pkg: pkg, sells: sells, target: target, tone: tone, cta: cta, avoid: avoid };
+  orders.push(order);
+
+  var key = 'custom_' + (orders.length - 1);
+  briefPrompts[key] = "You are a professional social media copywriter and brand specialist.\n\nBusiness: " + sells + "\nTarget customer: " + target + "\nTone: " + tone + "\nGoal: Get people to " + cta + (avoid ? "\nAvoid: " + avoid : "");
+
+  var sel = document.getElementById('b-customer');
+  var opt = document.createElement('option');
+  opt.value = key;
+  opt.textContent = name;
+  sel.appendChild(opt);
+
+  var dsel = document.getElementById('d-order');
+  var dopt = document.createElement('option');
+  dopt.textContent = name + ' — ' + pkg;
+  dsel.appendChild(dopt);
+
+  var tbody = document.getElementById('orders-tbody');
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td><strong>' + name + '</strong><br><span style="font-size:11px;color:var(--gray-600)">' + pkg + '</span></td><td><span class="tag">New</span></td><td><span class="badge badge-progress">In progress</span></td><td style="color:var(--amber);font-weight:500">24 hrs</td><td><button class="btn-sm" onclick="showPage(\'deliver\')">Deliver</button></td>';
+  tbody.insertBefore(tr, tbody.firstChild);
+
+  var al = document.getElementById('activity-list');
+  var div = document.createElement('div');
+  div.className = 'activity-item';
+  div.innerHTML = '<span>' + name + ' joined — ' + pkg + '</span><span class="badge badge-progress">In progress</span>';
+  al.insertBefore(div, al.firstChild);
+
+  document.getElementById('m-total').textContent = parseInt(document.getElementById('m-total').textContent) + 1;
+  document.getElementById('m-progress').textContent = parseInt(document.getElementById('m-progress').textContent) + 1;
+
+  document.getElementById('order-confirm').classList.add('show');
+  setTimeout(function() {
+    document.getElementById('order-confirm').classList.remove('show');
+    sel.value = key;
+    showPage('brief');
+    generateBrief();
+  }, 1800);
+
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-sells').value = '';
+  document.getElementById('f-target').value = '';
+  document.getElementById('f-cta').value = '';
+  document.getElementById('f-avoid').value = '';
+}
+
+function generateBrief() {
+  var val = document.getElementById('b-customer').value;
+  var section = document.getElementById('brief-section');
+  if (val && briefPrompts[val]) {
+    document.getElementById('brief-text').textContent = briefPrompts[val];
+    section.style.display = 'block';
+  } else {
+    section.style.display = 'none';
+  }
+  document.getElementById('copy-confirm').classList.remove('show');
+}
+
+function copyBrief() {
+  var text = document.getElementById('brief-text').textContent;
+  navigator.clipboard.writeText(text).then(function() {
+    document.getElementById('copy-confirm').classList.add('show');
+    setTimeout(function() { document.getElementById('copy-confirm').classList.remove('show'); }, 2500);
+  });
+}
+
+function markDelivered() {
+  var content = document.getElementById('d-content').value.trim();
+  if (!content) { alert('Please paste the content before marking as delivered'); return; }
+  document.getElementById('deliver-confirm').classList.add('show');
+  document.getElementById('m-delivered').textContent = parseInt(document.getElementById('m-delivered').textContent) + 1;
+  document.getElementById('m-progress').textContent = Math.max(0, parseInt(document.getElementById('m-progress').textContent) - 1);
+  setTimeout(function() {
+    document.getElementById('deliver-confirm').classList.remove('show');
+    document.getElementById('d-content').value = '';
+    document.getElementById('d-notes').value = '';
+  }, 3500);
+}
+
+function setStars(n) {
+  starRating = n;
+  document.querySelectorAll('#star-input .star').forEach(function(s, i) {
+    s.classList.toggle('active', i < n);
+  });
+}
+
+function submitReview() {
+  var name = document.getElementById('r-name').value.trim();
+  var text = document.getElementById('r-text').value.trim();
+  if (!name || !starRating || !text) { alert('Please fill in all fields and select a rating'); return; }
+  var stars = '';
+  for (var i = 0; i < starRating; i++) stars += '&#9733;';
+  var card = document.createElement('div');
+  card.className = 'review-card';
+  card.innerHTML = '<div class="review-header"><div><div class="review-name">' + name + '</div><div style="margin:4px 0"><span style="color:var(--amber);font-size:16px">' + stars + '</span></div></div><span class="badge badge-delivered">' + starRating + ' stars</span></div><div class="review-text">"' + text + '"</div>';
+  document.getElementById('reviews-list').appendChild(card);
+  document.getElementById('r-name').value = '';
+  document.getElementById('r-text').value = '';
+  starRating = 0;
+  document.querySelectorAll('#star-input .star').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('review-confirm').classList.add('show');
+  setTimeout(function() { document.getElementById('review-confirm').classList.remove('show'); }, 2000);
+}
+
+function copyAff() {
+  navigator.clipboard.writeText(document.getElementById('aff-link').value);
+  document.getElementById('aff-confirm').classList.add('show');
+  setTimeout(function() { document.getElementById('aff-confirm').classList.remove('show'); }, 2000);
+}
+
+function saveAff() {
+  document.getElementById('aff-save-confirm').classList.add('show');
+  setTimeout(function() { document.getElementById('aff-save-confirm').classList.remove('show'); }, 2000);
+}
+
+function updateGoalLive() {
+  var goal = parseInt(document.getElementById('s-goal').value) || 300;
+  var pct = Math.min(100, Math.round((currentRevenue / goal) * 100));
+  var remaining = Math.max(0, goal - currentRevenue);
+  document.getElementById('goal-fill').style.width = pct + '%';
+  document.getElementById('goal-label').textContent = '$' + goal;
+  document.getElementById('pct-label').textContent = pct + '% to goal';
+  document.getElementById('remaining-label').textContent = '$' + remaining + ' left';
+  var avg = 45;
+  document.getElementById('orders-needed').textContent = Math.ceil(remaining / avg) + ' more orders';
+}
+
+function saveSettings() {
+  var name = document.getElementById('s-name').value;
+  document.getElementById('biz-badge').textContent = name;
+  document.getElementById('settings-confirm').classList.add('show');
+  setTimeout(function() { document.getElementById('settings-confirm').classList.remove('show'); }, 2000);
+  updateGoalLive();
+}
+
+function saveDelivery() {
+  document.getElementById('delivery-confirm').classList.add('show');
+  setTimeout(function() { document.getElementById('delivery-confirm').classList.remove('show'); }, 2000);
+}
+</script>
+
+
+</body></html>
